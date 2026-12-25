@@ -1,0 +1,9 @@
+/target
+**/*.rs.bak
+*.db
+.sentinelfs
+.env
+*.log
+.DS_Store
+.vscode/
+.idea/

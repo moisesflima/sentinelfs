@@ -1,0 +1,44 @@
+[package]
+name = "sentinelfs"
+version = "0.1.0"
+edition = "2021"
+description = "A fast, secure and observable file integrity monitoring CLI built with Rust."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/moisesflima/sentinelfs"
+keywords = ["cli", "cybersecurity", "file-integrity", "sha256", "monitoring", "sqlite"]
+categories = ["command-line-utilities", "cryptography"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+walkdir = "2"
+rayon = "1"
+chrono = "0.4"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+tokio = { version = "1", features = ["full"] }
+notify = "6"
+
+[dependencies.rusqlite]
+version = "0.31"
+optional = true
+default-features = false
+features = ["bundled"]
+
+[features]
+default = []
+sqlite = ["rusqlite"]
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bin]]
+name = "sentinelfs"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
